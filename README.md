@@ -56,27 +56,6 @@ Everything is at the top of `talks.js`:
 - **`SITE.email`**: the main address that talk proposals go to.
 - Add the new organisers as collaborators on the GitHub repository (**Settings → Collaborators**).
 
-## Publishing on GitHub Pages (one time)
-
-1. Create a GitHub repository and upload all the files in this folder.
-2. Go to **Settings → Pages → Build and deployment**, pick **Deploy from a branch**, then choose `main` and `/ (root)`, and save.
-3. The site will be at `https://<username>.github.io/<repo-name>/`.
-
-## Files
-
-| File | What it is |
-|---|---|
-| `talks.js` | **Talks, organisers and site details. The only file you normally edit.** |
-| `index.html` | Home page: talks and the "About" text |
-| `give-a-talk.html` | Email format for speakers |
-| `style.css` | Look and layout |
-| `slides/` | Slides from past talks |
-| `script.js` | Builds the talk cards and organiser list |
-| `images/hero-quantum-corral.jpg` | Top image: the NIST quantum-corral picture blended into a wide dark background |
-| Other `images/hero-*.jpg` files | The rest of the slideshow, one image per field. To add or remove one, edit the `hero-art` lines and the "About the images" list in `index.html`. Always keep the credit: some images require it |
-| `images/source/co-ellipse-nist.png` | The original NIST image (public domain) |
-| `images/source/compose-hero.html` | The code that made the wide version from the original |
-
 ## Credits
 
 Website by Ayush Singh & Claude.
