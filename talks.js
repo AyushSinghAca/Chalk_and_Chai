@@ -65,6 +65,15 @@ const ORGANISERS = [
 ];
 
 
+/* ---- Who ran the series before ----
+   When someone steps down, move them here. Shown as "Previously run by" on
+   the home page. The heading stays hidden while this list is empty.
+   name: full name   role: programme / batch   years: when they ran it      */
+const PAST_ORGANISERS = [
+  // { name: "Full name", role: "Int. M.Sc. Physics, batch of 2023", years: "2027" },
+];
+
+
 /* ---- Open dates ----
    Dates on which we have a free slot for a talk. They are shown on the
    "Give a talk" page so speakers can pick from them. Dates that have passed

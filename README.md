@@ -52,6 +52,7 @@ List any dates with a free slot in `OPEN_DATES` in `talks.js`. They appear on th
 Everything is at the top of `talks.js`:
 
 - **`ORGANISERS`**: names, programme/year and emails shown under "Currently run by". Edit this when the team changes.
+- **`PAST_ORGANISERS`**: move people here when they step down. They appear under "Previously run by" on the home page.
 - **`SITE.email`**: the main address that talk proposals go to.
 - Add the new organisers as collaborators on the GitHub repository (**Settings → Collaborators**).
 
@@ -72,6 +73,7 @@ Everything is at the top of `talks.js`:
 | `slides/` | Slides from past talks |
 | `script.js` | Builds the talk cards and organiser list |
 | `images/hero-quantum-corral.jpg` | Top image: the NIST quantum-corral picture blended into a wide dark background |
+| Other `images/hero-*.jpg` files | The rest of the slideshow, one image per field. To add or remove one, edit the `hero-art` lines and the "About the images" list in `index.html`. Always keep the credit: some images require it |
 | `images/source/co-ellipse-nist.png` | The original NIST image (public domain) |
 | `images/source/compose-hero.html` | The code that made the wide version from the original |
 

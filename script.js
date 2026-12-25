@@ -87,6 +87,60 @@
     if (el.tagName === "A") el.href = "mailto:" + site.email;
   });
 
+  /* ---------- Top picture slideshow ---------- */
+
+  const hero = document.querySelector(".hero, .page-hero");
+  const heroImgs = hero ? Array.from(hero.querySelectorAll(".hero-art")) : [];
+  if (heroImgs.length > 1) {
+    const SLIDE_MS = 4000; // time each picture stays, in milliseconds
+    let current = 0;
+    let wanted = 0;
+    let timer = null;
+    const controls = document.createElement("div");
+    controls.className = "hero-controls";
+    const load = img => { if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+
+    const show = i => {
+      const img = heroImgs[i];
+      wanted = i;
+      load(img);
+      const swap = () => {
+        if (wanted !== i) return; // another picture was chosen while this one loaded
+        current = i;
+        heroImgs.forEach((el, k) => {
+          el.classList.toggle("is-on", k === i);
+          el.setAttribute("aria-hidden", String(k !== i || !el.alt));
+        });
+        dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+        load(heroImgs[(i + 1) % heroImgs.length]);
+      };
+      // wait for the picture, so the top never goes blank
+      if (img.complete && img.naturalWidth) swap();
+      else img.addEventListener("load", swap, { once: true });
+    };
+
+    const dots = heroImgs.map((img, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot";
+      b.setAttribute("aria-label", `Show picture ${i + 1} of ${heroImgs.length}`);
+      b.addEventListener("click", () => { show(i); if (timer) { stop(); play(); } });
+      controls.appendChild(b);
+      return b;
+    });
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    const stop = () => { clearInterval(timer); timer = null; toggle.textContent = "▶"; toggle.setAttribute("aria-label", "Play slideshow"); };
+    const play = () => { timer = setInterval(() => show((current + 1) % heroImgs.length), SLIDE_MS); toggle.textContent = "❚❚"; toggle.setAttribute("aria-label", "Pause slideshow"); };
+    toggle.addEventListener("click", () => timer ? stop() : play());
+    controls.appendChild(toggle);
+    hero.appendChild(controls);
+
+    show(0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) stop(); else play();
+  }
+
   /* ---------- Organisers ---------- */
 
   const orgEl = document.getElementById("organiser-list");
@@ -102,6 +156,20 @@
         </span>
       </li>`).join("")
       : (site.email ? `<li><a class="org-mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : "");
+  }
+
+  const pastOrgs = (typeof PAST_ORGANISERS !== "undefined" && Array.isArray(PAST_ORGANISERS)) ? PAST_ORGANISERS : [];
+  const pastOrgBox = document.getElementById("past-organisers");
+  if (pastOrgBox && pastOrgs.length) {
+    document.getElementById("past-organiser-list").innerHTML = pastOrgs.map(o => `
+      <li>
+        <span class="avatar" aria-hidden="true">${esc(initials(o.name))}</span>
+        <span>
+          <span class="org-name">${esc(o.name)}</span>
+          ${(o.role || o.years) ? `<span class="org-role">${esc([o.role, o.years].filter(Boolean).join(" · "))}</span>` : ""}
+        </span>
+      </li>`).join("");
+    pastOrgBox.hidden = false;
   }
 
   /* ---------- Talks ---------- */

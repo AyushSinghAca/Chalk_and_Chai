@@ -107,6 +107,13 @@ h1, h2, h3 {
   pointer-events: none;
   user-select: none;
 }
+.hero .hero-art, .page-hero .hero-art { opacity: 0; transition: opacity 0.6s ease; }
+.hero .hero-art.is-on { opacity: 1; }
+.hero-controls { position: absolute; right: 24px; bottom: 18px; z-index: 2; display: flex; align-items: center; gap: 4px; }
+.hero-controls button { width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 13px; }
+.hero-controls .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); box-shadow: 0 0 0 1px rgba(11, 16, 32, 0.6); }
+.hero-controls .dot[aria-current="true"]::before { background: var(--warm); }
+.hero-controls button:focus-visible { outline: 2px solid var(--warm); }
 .hero::after {
   /* keeps the text side readable */
   content: "";
@@ -387,6 +394,7 @@ h1, h2, h3 {
 .organisers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .organisers li { display: flex; gap: 12px; align-items: flex-start; }
 .organisers li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+#past-organisers { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 .org-name { font-weight: 600; }
 .org-role { font-size: 14px; color: var(--ink-3); }
 .org-mail { font-size: 14px; word-break: break-all; }
@@ -412,6 +420,10 @@ h1, h2, h3 {
   color: rgba(255, 255, 255, 0.45);
 }
 .credits p { margin: 0 0 4px; }
+.image-credits summary { display: inline-block; cursor: pointer; color: rgba(255, 255, 255, 0.75); text-decoration: underline; text-underline-offset: 3px; }
+.image-credits summary:hover { color: #fff; }
+.image-credits ul { margin: 10px 0 0; padding-left: 18px; }
+.image-credits li { margin-bottom: 6px; }
 .credits a { color: rgba(255, 255, 255, 0.65); }
 
 /* ---------- Small screens ---------- */
@@ -447,6 +459,7 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero .hero-art, .page-hero .hero-art { transition: none; }
 }
 
 /* ---------- Give-a-talk page ---------- */
@@ -456,7 +469,8 @@ h1, h2, h3 {
   background: var(--night);
   color: #fff;
 }
-.page-hero .hero-art { opacity: 0.6; object-position: right center; }
+.page-hero .hero-art { object-position: right center; }
+.page-hero .hero-art.is-on { opacity: 0.6; }
 .page-hero::after {
   content: "";
   position: absolute;
