@@ -31,7 +31,15 @@ This README is the **guide for whoever runs the series**. If you are taking over
 **Online talks:** speakers from other institutes, anywhere in the world, give their talks online, because the series has no funding for travel. Set `online: true`, add the meeting link in `link`, and still give a `venue` where people here gather to watch together.
 
 The site moves talks from **Upcoming** to **Past** on its own, using the date. Old talks stay listed, so never delete them.
-After a talk, you can paste a link to the slides into its `slides: ""` field.
+
+## After a talk: slides and summary
+
+1. Ask the speaker to email their slides (PDF is best) and a short summary, and to confirm they are happy for both to be public.
+2. On GitHub, open the **`slides`** folder, choose **Add file → Upload files**, and upload the PDF. Use a simple name such as `2027-01-15-dark-matter.pdf`. Browser uploads are limited to 25 MB per file; for anything bigger, use a Google Drive link.
+3. In `talks.js`, fill in that talk's `slides: "slides/2027-01-15-dark-matter.pdf"` and put the summary between the backticks in ``summary: `...` ``. `recording` can hold a video link.
+
+They appear when someone opens the talk under **Past talks**.
+
 
 If the page shows *"The talk list could not be read"*, the last edit to `talks.js` has a typo. Usually it's a missing comma, quote or bracket.
 
@@ -61,6 +69,7 @@ Everything is at the top of `talks.js`:
 | `index.html` | Home page: talks and the "About" text |
 | `give-a-talk.html` | Email format for speakers |
 | `style.css` | Look and layout |
+| `slides/` | Slides from past talks |
 | `script.js` | Builds the talk cards and organiser list |
 | `images/hero-quantum-corral.jpg` | Top image: the NIST quantum-corral picture blended into a wide dark background |
 | `images/source/co-ellipse-nist.png` | The original NIST image (public domain) |

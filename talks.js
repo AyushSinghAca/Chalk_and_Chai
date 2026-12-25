@@ -16,6 +16,10 @@
    join online. Set  online: true  and paste the meeting link in  link: "".
    The card then shows "Online talk" and a "Join online" button.
 
+   AFTER A TALK: upload the speaker's PDF to the "slides" folder, then fill in
+   slides: "slides/file-name.pdf"  and  summary: `...`  for that talk.
+   They appear when someone opens the talk under "Past talks".
+
    You never need to move a talk from "Upcoming" to "Past".
    The website does that on its own, using the date.
 
@@ -33,7 +37,9 @@
       link:     "",                  // meeting link (Meet / Zoom) for online talks, optional
       oneLine:  "One short sentence: what is this talk about?",
       abstract: "A small description of the talk. A few sentences is plenty.",
-      slides:   "",                  // optional: link to slides after the talk
+      slides:   "",                  // after the talk, optional: "slides/file-name.pdf" or a web link
+      recording: "",                 // after the talk, optional: link to a video
+      summary:  ``,                  // after the talk, optional: speaker's summary (keep the ` ` marks; blank line = new paragraph)
     },
 
    ========================================================================== */
@@ -86,6 +92,8 @@ const TALKS = [
     oneLine:  "Most of the matter in the universe has never been seen. So how do we know it is there?",
     abstract: "Stars at the edges of galaxies orbit far too fast, galaxy clusters bend light far more than their visible matter can explain, and the oldest light in the universe carries the same message: there is much more mass out there than we can see. This talk walks through that evidence, from rotation curves and gravitational lensing to the Bullet Cluster and the cosmic microwave background, and explains how physicists infer something that gives off no light at all. We end with the leading ideas about what dark matter might be, and how experiments around the world are trying to catch it.",
     slides:   "",
+    recording: "",
+    summary:  ``,
   },
 
 ];

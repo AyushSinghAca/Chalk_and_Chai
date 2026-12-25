@@ -23,6 +23,17 @@
     return /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
   }
 
+  // Slides can be a web link, or a file uploaded to the "slides" folder.
+  function slidesLink(u) {
+    const s = String(u || "").trim();
+    return safeLink(s) || (/^slides\/[^\\]+$/i.test(s) && !s.includes("..") ? encodeURI(s) : "");
+  }
+
+  function paragraphs(s) {
+    return String(s || "").trim().split(/\n\s*\n/).filter(Boolean)
+      .map(p => `<p>${esc(p.trim())}</p>`).join("");
+  }
+
   function parseDate(str) {
     const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(str || "").trim());
     if (!m) return null;
@@ -170,7 +181,14 @@
     // Past
     if (past.length) {
       pastEl.innerHTML = past.map(t => {
-        const slides = safeLink(t.slides);
+        const slides = slidesLink(t.slides);
+        const recording = safeLink(t.recording);
+        const website = safeLink(t.website);
+        const links = [
+          slides ? `<a href="${esc(slides)}" target="_blank" rel="noopener">View slides →</a>` : "",
+          recording ? `<a href="${esc(recording)}" target="_blank" rel="noopener">Watch recording →</a>` : "",
+          website ? `<a href="${esc(website)}" target="_blank" rel="noopener">Speaker's website ↗</a>` : "",
+        ].join("");
         return `
         <details class="past-item">
           <summary>
@@ -184,8 +202,9 @@
           <div class="past-detail">
             ${t.oneLine ? `<p><strong>${esc(t.oneLine)}</strong></p>` : ""}
             ${t.abstract ? `<p>${esc(t.abstract)}</p>` : ""}
+            ${t.summary ? `<div class="talk-summary"><h4>Summary from the speaker</h4>${paragraphs(t.summary)}</div>` : ""}
             <p class="meta">${esc(longDate(t._d))}${t.time ? " · " + esc(niceTime(t.time)) : ""}${t.venue ? " · " + esc(t.venue) : ""}${t.online ? " · Online talk" : ""}</p>
-            ${(slides || safeLink(t.website)) ? `<p class="past-links">${safeLink(t.website) ? `<a href="${esc(safeLink(t.website))}" target="_blank" rel="noopener">Speaker's website ↗</a>` : ""}${slides ? `<a href="${esc(slides)}" target="_blank" rel="noopener">View slides →</a>` : ""}</p>` : ""}
+            ${links ? `<p class="past-links">${links}</p>` : ""}
           </div>
         </details>`;
       }).join("");
