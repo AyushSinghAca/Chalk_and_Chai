@@ -135,8 +135,6 @@
           </div>
           <div class="talk-body">
             ${(badge || t.online) ? `<div class="talk-top">${t.online ? `<span class="online-pill">Online talk</span>` : ""}${badge ? `<span class="soon">${badge}</span>` : ""}</div>` : ""}
-            <h3>${esc(t.title)}</h3>
-            ${t.oneLine ? `<p class="one-line">${esc(t.oneLine)}</p>` : ""}
             <div class="speaker">
               <span class="avatar" aria-hidden="true">${esc(initials(t.speaker))}</span>
               <div>
@@ -144,6 +142,8 @@
                 ${t.about ? `<div class="speaker-about">${esc(t.about)}</div>` : ""}
               </div>
             </div>
+            <h3>${esc(t.title)}</h3>
+            ${t.oneLine ? `<p class="one-line">${esc(t.oneLine)}</p>` : ""}
             <ul class="facts">
               <li>${UI.cal}${esc(longDate(t._d))}</li>
               ${t.time ? `<li>${UI.clock}${esc(niceTime(t.time))}</li>` : ""}

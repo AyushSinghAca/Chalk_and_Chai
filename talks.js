@@ -25,7 +25,7 @@
       title:    "Title of the talk",
       speaker:  "Speaker's name",
       website:  "",                  // optional: personal or institute web page (leave "" to hide)
-      about:    "Who they are + institute, e.g. PhD scholar, Chemistry, BIT Mesra  /  Professor, Physics, IISc Bengaluru",
+      about:    "Who they are, e.g. PhD scholar, Chemistry (add the institute only if it is not ours)  /  Professor, Physics, IISc Bengaluru",
       date:     "2027-02-14",        // YEAR-MONTH-DAY
       time:     "17:30",             // 24-hour clock
       venue:    "Room number, Building",   // where the audience gathers
@@ -42,7 +42,7 @@
 /* ---- Website details (change these once) ---- */
 const SITE = {
   name:      "Chalk & Chai",
-  tagline:   "Researchers from BIT Mesra and beyond (students, PhD scholars and faculty, from any department or institute, in person or online) explaining their work in plain words. No jargon, no judgement, no egos: just respect for each other's work.",
+  tagline:   "Research explained in plain words. No jargon, no judgement: just respect for each other's work.",
   institute: "BIT Mesra",
   instituteFull: "Birla Institute of Technology, Mesra",
   since:     "Research talks since January 2027",
@@ -77,10 +77,10 @@ const TALKS = [
     title:    "Dark Matter",
     speaker:  "Ayush Singh",
     website:  "",
-    about:    "Bachelor's student (4th year), Department of Physics, BIT Mesra",
+    about:    "Bachelor's student (4th year), Department of Physics",
     date:     "2027-01-15",
     time:     "17:30",
-    venue:    "Room 218, Main Building, BIT Mesra",
+    venue:    "Room 218, Main Building",
     online:   false,
     link:     "",
     oneLine:  "Most of the matter in the universe has never been seen. So how do we know it is there?",
