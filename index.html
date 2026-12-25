@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chalk &amp; Chai</title>
+  <meta name="description" content="Chalk & Chai: research talks at BIT Mesra by undergraduates, PhD scholars and faculty from any department. Open to everyone.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1422'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M7 14h15v5a7.5 7.5 0 0 1-15 0z' stroke='%23e9a648'/%3E%3Cpath d='M22 15.5h1.5a3 3 0 0 1 0 6H21' stroke='%23e9a648'/%3E%3Cpath d='M11.5 10c0-1.6 1.6-1.6 1.6-3.2M16.5 10c0-1.6 1.6-1.6 1.6-3.2' stroke='%237fd3e6'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path class="cup" d="M7 14h15v5a7.5 7.5 0 0 1-15 0z"/>
+          <path class="cup" d="M22 15.5h1.5a3 3 0 0 1 0 6H21"/>
+          <path class="steam" d="M11.5 10c0-1.6 1.6-1.6 1.6-3.2M16.5 10c0-1.6 1.6-1.6 1.6-3.2"/>
+        </svg>
+        <span data-site="name">Chalk &amp; Chai</span>
+      </a>
+      <nav class="nav">
+        <a href="#upcoming">Upcoming</a>
+        <a href="#past">Past talks</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="give-a-talk.html">Give a talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <img class="hero-art" src="images/hero-quantum-corral.jpg" alt="Scanning tunnelling microscope image of cobalt atoms arranged in an ellipse on a copper surface (NIST)">
+    <div class="wrap hero-inner">
+      <p class="eyebrow" data-site="instituteFull">Birla Institute of Technology, Mesra</p>
+      <h1 data-site="name">Chalk &amp; Chai</h1>
+      <p class="since" data-site="since">Research talks since January 2027</p>
+      <p class="tagline" data-site="tagline"></p>
+      <a class="next-talk" id="next-talk" href="#upcoming" hidden></a>
+    </div>
+  </section>
+
+
+  <main>
+    <section class="section" id="upcoming">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Upcoming talks</h2>
+          <p class="section-sub">Open to everyone: students, scholars and faculty. No registration needed, just come, or join online when the talk is online.</p>
+        </div>
+        <div class="talks" id="upcoming-list"></div>
+      </div>
+    </section>
+
+    <section class="section section-past" id="past">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Past talks</h2>
+          <p class="section-sub">Everything we have had so far, newest first.</p>
+        </div>
+        <div class="past" id="past-list"></div>
+      </div>
+    </section>
+
+    <section class="section section-about" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <h2>About Chalk &amp; Chai</h2>
+          <p>
+            Chalk &amp; Chai is an informal research talk series at BIT Mesra. Someone stands at the
+            board and explains what they work on, and everyone else listens, asks questions and
+            argues over tea. The aim is simple: to know and respect the work being done around us.
+          </p>
+          <p>
+            <strong>Anyone doing research can speak:</strong> undergraduate and postgraduate students,
+            PhD scholars, postdocs and faculty members, from physics or from any other department.
+            Independent researchers who are not currently at an institute are welcome too.
+            Talks are pitched so that a curious listener from outside the field can follow, which
+            means everyone leaves having learned something new.
+          </p>
+          <p>
+            <strong>Speakers from other institutes are welcome too</strong>, from anywhere in India or
+            the world. Because the series is run by students with no funding, we cannot cover travel,
+            so these talks happen online: the speaker joins by video call and we gather in a room to
+            listen together, with anyone else welcome to join the call.
+          </p>
+          <p>
+            Anyone can come and listen. Talks happen whenever there is a speaker, a free slot and a
+            free room.
+          </p>
+          <h3 class="about-h3">How it started</h3>
+          <p>
+            The series began in January 2027. The idea came from Neeraj and fellow students of the
+            2022–27 batch, and it was started by senior students (fourth and fifth year, batches of
+            2022 and 2023) of the Department of Physics, BIT Mesra.
+          </p>
+        </div>
+        <div class="about-side">
+          <div class="give-talk">
+            <h3>Want to give a talk?</h3>
+            <p>Send us an email with your topic and a few dates that suit you. We have a short format to make it easy.</p>
+            <a class="button" href="give-a-talk.html">How to propose a talk</a>
+          </div>
+          <div class="organisers">
+            <h3>Currently run by</h3>
+            <ul id="organiser-list"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="independent">
+          <h3>Run by students</h3>
+          <p>
+            Our speakers come from all over the institute, but the series itself is organised
+            entirely by students. Although it was started by physics students, it is
+            <strong>not</strong> an activity of the Department of Physics or of any other department,
+            and it is <strong>not</strong> an official club or society of the institute. It receives
+            no funding from the institute and is not run, supervised or overseen by the institute or
+            by any faculty member. The only thing we use is a room. Every decision about the series,
+            including who is invited to speak, is made by the students who run it.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><span data-site="name">Chalk &amp; Chai</span> · <span data-site="instituteFull">Birla Institute of Technology, Mesra</span></span>
+      <span>An independent, student-run talk series.</span>
+    </div>
+    <div class="wrap credits">
+      <p>Website by Ayush Singh &amp; Claude.</p>
+      <p>Top image: cobalt atoms arranged in an elliptical "quantum corral" on a copper surface, imaged with a scanning tunnelling microscope. Image by Joseph A. Stroscio, Robert J. Celotta, Steven R. Blankenship and Frank M. Hess, <a href="https://www.nist.gov/">NIST</a>. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Co_ellipse.png">Wikimedia Commons</a>. Blended into a wider background for this website.</p>
+    </div>
+  </footer>
+
+  <script src="talks.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
